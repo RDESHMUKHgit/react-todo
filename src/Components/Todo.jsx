@@ -34,6 +34,7 @@ const Todo = () => {
         id: Date.now(),
         text: value,
         completed: false,
+        createdAt: new Date().toISOString(), // store exact creation time
       },
       ...prev,
     ]);

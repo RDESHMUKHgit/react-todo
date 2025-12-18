@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,6 +8,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Apply saved theme early to avoid flash-of-unstyled content -->
+    <script>
+      (function () {
+        try {
+          var key = 'todo-theme';
+          var theme = localStorage.getItem(key);
+          if (!theme && window.matchMedia) {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          }
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+          else document.documentElement.classList.remove('dark');
+        } catch (e) {
+          /* ignore */
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

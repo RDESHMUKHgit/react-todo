@@ -93,11 +93,15 @@ const TodoList = ({ task, tasks, setTasks }) => {
         </button>
       </div> */}
       <div className="flex items-center gap-3">
-        <TaskTime />
+        <TaskTime createdAt={task.createdAt} />
 
         {/* Mark as complete */}
         <button
-          onClick={handleMarkAsComplete}
+          // onClick={handleMarkAsComplete}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleMarkAsComplete();
+          }}
           data-tippy
           data-tippy-content={
             task.completed
@@ -116,7 +120,11 @@ const TodoList = ({ task, tasks, setTasks }) => {
 
         {/* Delete task */}
         <button
-          onClick={handleDelete}
+          // onClick={handleDelete}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleDelete();
+          }}
           data-tippy
           data-tippy-theme="dark"
           data-tippy-content="🗑 Permanently delete this task"
