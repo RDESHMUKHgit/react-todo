@@ -1,6 +1,6 @@
 Task reordering
 Edit / update the task
-Toggle light/dark theme
+Toggle light/dark theme (DONE)
 Export the tasks as PDF
 only 5 tasks to be displayed then rest as scroll
 automatic numbering of the tasks

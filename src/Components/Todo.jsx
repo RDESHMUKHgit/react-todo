@@ -1,5 +1,6 @@
 /* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react';
+import { FaSun, FaMoon } from 'react-icons/fa';
 import TodoList from './TodoList';
 import DateTime from './DateTime';
 import Swal from 'sweetalert2';
@@ -11,13 +12,22 @@ import {
 const Todo = () => {
   const [inputValue, setInputValue] = useState('');
   const [tasks, setTasks] = useState(() => getLocalStorageData());
+  const [theme, setTheme] = useState('dark');
+
+  // Toggle dark/light theme
+  const handleToggleTheme = () => {
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    const html = document.documentElement;
+    if (newTheme === 'dark') html.classList.add('dark');
+    else html.classList.remove('dark');
+  };
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
     const value = inputValue.trim();
     if (!value) return;
 
-    // prevent duplicates
     if (tasks.some((task) => task.text === value)) {
       return Swal.fire({
         toast: true,
@@ -34,7 +44,7 @@ const Todo = () => {
         id: Date.now(),
         text: value,
         completed: false,
-        createdAt: new Date().toISOString(), // store exact creation time
+        createdAt: new Date().toISOString(),
       },
       ...prev,
     ]);
@@ -51,8 +61,6 @@ const Todo = () => {
     });
   };
 
-  //TODO: Adding data to localStorage
-
   useEffect(() => {
     setLocalStorageData(tasks);
   }, [tasks]);
@@ -67,12 +75,11 @@ const Todo = () => {
       cancelButtonText: 'Cancel',
       reverseButtons: true,
       focusCancel: true,
-      confirmButtonColor: '#dc2626', // red-600
-      cancelButtonColor: '#64748b', // slate-500
+      confirmButtonColor: '#dc2626',
+      cancelButtonColor: '#64748b',
     }).then((result) => {
       if (result.isConfirmed) {
         setTasks([]);
-
         Swal.fire({
           toast: true,
           position: 'top-end',
@@ -95,11 +102,55 @@ const Todo = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-slate-100 dark:bg-slate-900 px-6">
-      <div className="w-full max-w-2xl bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 space-y-6">
-        <h1 className="text-2xl font-semibold text-center text-slate-800 dark:text-slate-100">
-          📝 Todo List
-        </h1>
+    <section className="min-h-screen flex items-center justify-center bg-slate-100 dark:bg-slate-900 px-6 transition-colors duration-500">
+      <div className="w-full max-w-2xl bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 space-y-6 transition-colors duration-500">
+        {/* Header with Toggle Switch */}
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            📝 Todo List
+          </h1>
+
+          {/* Toggle Switch */}
+          <button
+            onClick={handleToggleTheme}
+            className="relative flex items-center w-16 h-7 bg-gray-300 dark:bg-gray-700 rounded-full px-2 cursor-pointer transition-colors duration-300"
+          >
+            {/* DARK text */}
+            <span
+              className={`absolute left-2 text-[0.6rem] font-semibold tracking-wide transition-opacity duration-300 ${
+                theme === 'dark' ? 'opacity-100 text-slate-200' : 'opacity-0'
+              }`}
+            >
+              DARK
+            </span>
+
+            {/* LIGHT text */}
+            <span
+              className={`absolute right-2 text-[0.6rem] font-semibold tracking-wide transition-opacity duration-300 ${
+                theme === 'dark' ? 'opacity-0' : 'opacity-100 text-slate-700'
+              }`}
+            >
+              LIGHT
+            </span>
+
+            {/* Sliding Circle */}
+            <div
+              className={`absolute top-1 left-1 w-5 h-5 rounded-full shadow-md flex items-center justify-center
+      bg-white dark:bg-indigo-500
+      transform transition-transform duration-300 ${
+        theme === 'dark' ? 'translate-x-9' : 'translate-x-0'
+      }`}
+            >
+              {theme === 'dark' ? (
+                <FaMoon className="w-3 h-3 text-indigo-200" />
+              ) : (
+                <FaSun className="w-3 h-3 text-yellow-400" />
+              )}
+            </div>
+
+            <span className="sr-only">Toggle Dark Mode</span>
+          </button>
+        </div>
 
         <DateTime />
 
